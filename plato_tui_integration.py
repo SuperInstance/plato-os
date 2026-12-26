@@ -1,6 +1,10 @@
 
+"""
 Plato-TUI Integration Bridge
 Connects our tiling substrate to plato-tui's I2IClient.
+"""
+
+from plato_notebook_v2 import PlatoNotebook
 
 
 class PlatoTUIIntegration:
