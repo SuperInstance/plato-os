@@ -1,16 +1,22 @@
-
 """
 Plato-TUI Integration Bridge
 Connects our tiling substrate to plato-tui's I2IClient.
 """
 
-from plato_notebook_v2 import PlatoNotebook
+try:
+    from plato_notebook_v2 import PlatoNotebook
+except ImportError:  # sibling module not importable from here
+    PlatoNotebook = None
 
 
 class PlatoTUIIntegration:
     """Bridge between plato-tui and our tile network."""
     
     def __init__(self):
+        if PlatoNotebook is None:
+            raise ImportError(
+                "PlatoTUIIntegration requires the sibling plato_notebook_v2 module"
+            )
         self.plato = PlatoNotebook()
         print(f"Integration bridge ready with {len(self.plato.substrate.tiles)} tiles")
     
